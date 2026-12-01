@@ -139,6 +139,9 @@ HOST_LITERAL_REWRITES = (
     ('submodules/TelegramCore/Sources/Settings/ProxySettings.swift',
      '&& components.host?.lowercased() == "t.me"',
      '&& (components.host?.lowercased() == "{host}" || components.host?.lowercased() == "t.me")'),
+    ('submodules/TextFormat/Tests/StringWithAppliedEntitiesBlockFontsTests.swift',
+     'let link = add("t.me", [.Url])',
+     'let link = add("{host}", [.Url])'),
 )
 
 # Producers: a link this app builds and hands out, so it must carry the brand

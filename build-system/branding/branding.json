@@ -2,10 +2,10 @@
   "general": {
     "app_name": "TBuild 135 Test",
     "bundle_id": "org.tbuild.test135",
-    "url_scheme": "tg",
-    "url_scheme_short": "tg",
-    "app_specific_url_scheme": "tg",
-    "host": "t.me"
+    "url_scheme": "tb135",
+    "url_scheme_short": "tb135",
+    "app_specific_url_scheme": "tb135",
+    "host": "tbuild135.org"
   },
   "datacenter": {
     "id": 2,
