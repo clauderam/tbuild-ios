@@ -81,6 +81,18 @@ jobs:
           mkdir -p "$REPO_CACHE_DIR"
           printf 'common --repository_cache=%s\n' "$REPO_CACHE_DIR" > "$HOME/.bazelrc"
 
+      - name: Regenerate provisioning profiles
+        run: |
+          set -euo pipefail
+          cd "$SOURCE_DIR"
+          rm -rf build-system/fake-codesigning/profiles-backup
+          cp -R build-system/fake-codesigning/profiles build-system/fake-codesigning/profiles-backup
+          python3 build-system/Make/RegenerateProfilesForBundleId.py \
+            --configurationPath=build-system/appstore-configuration.json \
+            --sourceProfiles=build-system/fake-codesigning/profiles-backup \
+            --destinationProfiles=build-system/fake-codesigning/profiles \
+            --certsPath=build-system/fake-codesigning/certs
+
       - name: Compile unbranded tree
         id: compile
         continue-on-error: true
