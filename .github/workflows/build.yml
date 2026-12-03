@@ -1,16 +1,21 @@
-name: Seed 13.1.1 golden cache
+name: Seed golden cache
 
 # Runs on the default branch (master) so the cache is visible to every
-# app branch, but checks out the 13.1.1 base tree and saves under the same
+# app branch, but checks out the requested base tree and saves under the same
 # ios-golden-*-v1-* keys the agent's app-branch workflow restores.
 on:
   workflow_dispatch:
+    inputs:
+      ref:
+        description: Base ref/tree to seed (defaults to the 13.5 default base)
+        required: false
+        default: tbuild-ios-base
 
 permissions:
   contents: read
 
 concurrency:
-  group: seed-131-${{ github.repository }}
+  group: seed-${{ github.repository }}
   cancel-in-progress: false
 
 env:
@@ -42,10 +47,10 @@ jobs:
       # that needs a token with write access.
       actions: write
     steps:
-      - name: Checkout the 13.1.1 base without persisted credentials
+      - name: Checkout the base without persisted credentials
         uses: actions/checkout@v5
         with:
-          ref: tbuild-ios-base-131
+          ref: ${{ inputs.ref }}
           submodules: recursive
           fetch-depth: "0"
           persist-credentials: false
