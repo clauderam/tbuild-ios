@@ -65,7 +65,7 @@ jobs:
     # full compile behind it; seed_cache deliberately does build.
     if: github.event_name != 'schedule'
     runs-on: xcode-27
-    timeout-minutes: 180
+    timeout-minutes: 360
     permissions:
       contents: read
     outputs:
